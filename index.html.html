@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocCraft Pro — Professional Document Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy2: #112240;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #fdf8f0;
+    --white: #ffffff;
+    --gray: #6b7a99;
+    --light: #f4f1eb;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    padding: 18px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    padding: 10px 22px; border-radius: 4px;
+    font-weight: 600; font-size: 0.88rem;
+    text-decoration: none; transition: background 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hero-content { max-width: 680px; animation: fadeUp 0.9s ease both; }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold); font-size: 0.78rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 2px; margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700; color: var(--white);
+    line-height: 1.15; margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p {
+    font-size: 1.1rem; color: rgba(255,255,255,0.65);
+    line-height: 1.75; margin-bottom: 40px; max-width: 540px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 14px 32px; border-radius: 4px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3); color: var(--white);
+    padding: 14px 32px; border-radius: 4px;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 60px;
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold);
+  }
+  .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 100px 5%;
+    background: var(--cream);
+  }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-tag {
+    display: inline-block;
+    color: var(--gold); font-size: 0.75rem;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 500; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; color: var(--navy);
+    line-height: 1.2;
+  }
+  .section-sub {
+    color: var(--gray); font-size: 1rem;
+    margin-top: 14px; max-width: 520px; margin-inline: auto;
+    line-height: 1.7;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid rgba(10,22,40,0.08);
+    border-radius: 8px; padding: 36px 32px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--gold);
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .service-card:hover { box-shadow: 0 12px 40px rgba(10,22,40,0.1); transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 8px; display: flex;
+    align-items: center; justify-content: center;
+    margin-bottom: 20px; font-size: 22px;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 600;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .service-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.65; }
+  .service-price {
+    display: inline-block; margin-top: 20px;
+    background: rgba(201,168,76,0.1);
+    color: var(--gold); font-weight: 600;
+    font-size: 0.85rem; padding: 5px 14px;
+    border-radius: 3px; letter-spacing: 0.3px;
+  }
+
+  /* ── PRICING ── */
+  .pricing {
+    padding: 100px 5%;
+    background: var(--navy);
+  }
+  .pricing .section-title { color: var(--white); }
+  .pricing .section-sub { color: rgba(255,255,255,0.5); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px; margin-top: 0;
+  }
+  .price-card {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px; padding: 40px 32px;
+    transition: all 0.3s; position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+  .price-card.featured::before {
+    content: 'Most Popular';
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--navy);
+    font-size: 0.72rem; font-weight: 700;
+    padding: 4px 16px; border-radius: 20px;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .price-tier {
+    font-size: 0.78rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+    font-weight: 500; margin-bottom: 12px;
+  }
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 700; color: var(--white);
+    line-height: 1;
+  }
+  .price-amount sup { font-size: 1.2rem; vertical-align: super; }
+  .price-currency { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .price-divider {
+    height: 1px; background: rgba(255,255,255,0.08);
+    margin: 24px 0;
+  }
+  .price-features { list-style: none; }
+  .price-features li {
+    color: rgba(255,255,255,0.65); font-size: 0.9rem;
+    padding: 7px 0; display: flex; align-items: center; gap: 10px;
+  }
+  .price-features li::before {
+    content: '✓'; color: var(--gold); font-weight: 700; font-size: 0.85rem;
+  }
+  .price-btn {
+    display: block; text-align: center;
+    margin-top: 28px; padding: 13px;
+    border-radius: 4px; font-weight: 600;
+    font-size: 0.9rem; text-decoration: none; transition: all 0.2s;
+  }
+  .price-card:not(.featured) .price-btn {
+    border: 1px solid rgba(255,255,255,0.2); color: var(--white);
+  }
+  .price-card:not(.featured) .price-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .price-card.featured .price-btn { background: var(--gold); color: var(--navy); }
+  .price-card.featured .price-btn:hover { background: var(--gold-light); }
+
+  /* ── WHY US ── */
+  .why {
+    padding: 100px 5%;
+    background: var(--light);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .why-text .section-tag { display: block; margin-bottom: 12px; }
+  .why-text .section-title { text-align: left; margin-bottom: 20px; }
+  .why-text p { color: var(--gray); line-height: 1.8; margin-bottom: 32px; }
+  .why-points { display: flex; flex-direction: column; gap: 20px; }
+  .why-point { display: flex; gap: 16px; align-items: flex-start; }
+  .why-dot {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--navy); font-weight: 700;
+  }
+  .why-point h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 600; margin-bottom: 4px;
+  }
+  .why-point p { font-size: 0.88rem; margin-bottom: 0; }
+  .why-visual {
+    background: var(--navy); border-radius: 12px;
+    padding: 48px 40px; position: relative; overflow: hidden;
+  }
+  .why-visual::before {
+    content: '';
+    position: absolute; bottom: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  }
+  .testimonial-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--white);
+    line-height: 1.6; margin-bottom: 28px;
+    font-style: italic;
+  }
+  .testimonial-quote::before { content: '"'; color: var(--gold); font-size: 3rem; line-height: 0; vertical-align: -0.5rem; margin-right: 4px; }
+  .testimonial-author { color: var(--gold); font-weight: 600; font-size: 0.9rem; }
+  .testimonial-role { color: rgba(255,255,255,0.4); font-size: 0.82rem; margin-top: 3px; }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 100px 5%;
+    background: var(--cream);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: start;
+    margin-top: 0;
+  }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; margin-bottom: 16px;
+  }
+  .contact-info p { color: var(--gray); line-height: 1.75; margin-bottom: 36px; }
+  .contact-methods { display: flex; flex-direction: column; gap: 16px; }
+  .contact-method {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 22px;
+    background: var(--white);
+    border: 1px solid rgba(10,22,40,0.08);
+    border-radius: 8px; text-decoration: none;
+    transition: all 0.2s; color: var(--navy);
+  }
+  .contact-method:hover { border-color: var(--gold); transform: translateX(4px); }
+  .contact-method-icon {
+    width: 42px; height: 42px;
+    border-radius: 8px; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .wa { background: #e8f5e9; }
+  .em { background: rgba(201,168,76,0.1); }
+  .fb { background: #e8eaf6; }
+  .contact-method-text strong { display: block; font-weight: 600; font-size: 0.92rem; }
+  .contact-method-text span { font-size: 0.82rem; color: var(--gray); }
+
+  .contact-form { background: var(--white); border-radius: 10px; padding: 40px; border: 1px solid rgba(10,22,40,0.08); }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 28px;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 8px; color: var(--navy); }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: 12px 16px;
+    border: 1px solid rgba(10,22,40,0.15);
+    border-radius: 5px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem; color: var(--navy);
+    background: var(--cream); transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    width: 100%; padding: 14px;
+    background: var(--navy); color: var(--white);
+    border: none; border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .form-submit:hover { background: var(--gold); color: var(--navy); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 40px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--white); font-weight: 700;
+  }
+  .footer-logo span { color: var(--gold); }
+  footer p { color: rgba(255,255,255,0.35); font-size: 0.82rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { padding: 100px 5% 60px; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .why { grid-template-columns: 1fr; gap: 40px; }
+    .why-visual { display: none; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">DocCraft<span> Pro</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Professional Document Services</div>
+    <h1>Get Your Documents <em>Done Fast</em></h1>
+    <p>CV, Forms, Applications — Fast, Affordable & Professional Service. Order now on WhatsApp and get same-day delivery.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">View Services</a>
+      <a href="#contact" class="btn-outline">Order on WhatsApp 🚀</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">Growing</div>
+        <div class="stat-label">Client Base</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-num">24hr</div>
+        <div class="stat-label">Turnaround Time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">All Document & Content Services, One Place</h2>
+    <p class="section-sub">Whatever document or content you need, we deliver it professionally and on time.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📄</div>
+      <h3>CV & Resume</h3>
+      <p>Stand out from the crowd with a professionally designed CV that highlights your skills and experience effectively.</p>
+      <span class="service-price">Starting from PKR 1,500</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Business Plan</h3>
+      <p>Comprehensive business plans for startups, investors, and banks — structured to impress and persuade.</p>
+      <span class="service-price">Starting from PKR 5,000</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚖️</div>
+      <h3>Document Drafting</h3>
+      <p>Agreements, applications, affidavits, and formal documents prepared clearly and professionally.</p>
+      <span class="service-price">Starting from PKR 1,500</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <h3>Academic & Thesis</h3>
+      <p>Research papers, thesis formatting, assignments, and academic writing that meets university standards.</p>
+      <span class="service-price">Starting from PKR 1,000</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3>Proposals & Reports</h3>
+      <p>Project proposals, business reports, and funding applications that communicate your vision clearly.</p>
+      <span class="service-price">Starting from PKR 1,200</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏅</div>
+      <h3>Certificates</h3>
+      <p>Custom certificates of completion, appreciation, participation, and achievement — ready to print.</p>
+      <span class="service-price">Starting from PKR 500</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✍️</div>
+      <h3>Content Writing</h3>
+      <p>Engaging blogs, website copy, product descriptions, social media posts, and brand content written to captivate your audience and grow your business.</p>
+      <span class="service-price">Starting from PKR 1,000</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-header">
+    <div class="section-tag">Transparent Pricing</div>
+    <h2 class="section-title">Simple & Affordable Plans</h2>
+    <p class="section-sub">No hidden fees. Pay only for what you need.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">Basic</div>
+      <div class="price-amount"><sup>PKR</sup> 1,500</div>
+      <div class="price-currency">per document</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>1 Document</li>
+        <li>Standard Formatting</li>
+        <li>48-Hour Delivery</li>
+        <li>1 Revision</li>
+        <li>PDF Format</li>
+        <li>Content Writing included</li>
+      </ul>
+      <a href="#contact" class="price-btn">Order Now</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-tier">Standard</div>
+      <div class="price-amount"><sup>PKR</sup> 3,000</div>
+      <div class="price-currency">per document</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>1 Document</li>
+        <li>Professional Design</li>
+        <li>24-Hour Delivery</li>
+        <li>3 Revisions</li>
+        <li>PDF + Word Format</li>
+        <li>Priority Support</li>
+      </ul>
+      <a href="#contact" class="price-btn">Order Now</a>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Premium</div>
+      <div class="price-amount"><sup>PKR</sup> 6,000</div>
+      <div class="price-currency">per document</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>1 Complex Document</li>
+        <li>Premium Design</li>
+        <li>Same-Day Delivery</li>
+        <li>Unlimited Revisions</li>
+        <li>All Formats</li>
+        <li>Direct WhatsApp Support</li>
+        <li>Follow-up Editing</li>
+      </ul>
+      <a href="#contact" class="price-btn">Order Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-text">
+    <span class="section-tag">Why Choose Us</span>
+    <h2 class="section-title">Quality You Can Trust</h2>
+    <p>We understand that every document represents you or your business. That's why we put precision and professionalism into every word we write.</p>
+    <div class="why-points">
+      <div class="why-point">
+        <div class="why-dot">1</div>
+        <div>
+          <h4>Expert Writers</h4>
+          <p>Experienced professionals who understand formatting, tone, and industry standards.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-dot">2</div>
+        <div>
+          <h4>Fast Turnaround</h4>
+          <p>Most documents delivered within 24 hours — urgent orders available same day.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-dot">3</div>
+        <div>
+          <h4>100% Satisfaction</h4>
+          <p>We revise until you are completely happy. Your satisfaction is our guarantee.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="why-visual">
+    <div class="testimonial-quote">DocCraft Pro helped me land my dream job with a CV that truly stood out. Professional, fast, and worth every penny.</div>
+    <div class="testimonial-author"></div>
+    <div class="testimonial-role"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Ready to Get Started?</h2>
+    <p class="section-sub">Reach out via WhatsApp, email, or fill the form below. We respond within 1 hour.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Order on WhatsApp 🚀 Directly</h3>
+      <p>Choose the most convenient way to reach us. We are available 7 days a week.</p>
+      <div class="contact-methods">
+        <a href="https://wa.me/923492261522" class="contact-method" target="_blank">
+          <div class="contact-method-icon wa">💬</div>
+          <div class="contact-method-text">
+            <strong>WhatsApp</strong>
+            <span>+92 349 2261522 — Fastest response</span>
+          </div>
+        </a>
+        <a href="mailto:khan180riz@gmail.com" class="contact-method">
+          <div class="contact-method-icon em">✉️</div>
+          <div class="contact-method-text">
+            <strong>Email</strong>
+            <span>khan180riz@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://www.facebook.com/share/1643R12hbe/" class="contact-method" target="_blank">
+          <div class="contact-method-icon fb">📘</div>
+          <div class="contact-method-text">
+            <strong>Facebook Page</strong>
+            <span>Facebook Page</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Muhammad Ali">
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="text" placeholder="+92 300 0000000">
+      </div>
+      <div class="form-group">
+        <label>Document Type</label>
+        <select>
+          <option>Select document type...</option>
+          <option>CV / Resume</option>
+          <option>Business Plan</option>
+          <option>Legal Document</option>
+          <option>Academic / Thesis</option>
+          <option>Proposal / Report</option>
+          <option>Certificate</option>
+          <option>Content Writing</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Details / Requirements</label>
+        <textarea placeholder="Tell us about your document requirements..."></textarea>
+      </div>
+      <button class="form-submit">Send Message via WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DocCraft<span> Pro</span></div>
+  <p>© 2025 DocCraft Pro. All rights reserved.</p>
+  <p>Karachi, Pakistan</p>
+</footer>
+
+<style>
+  .currency-bar {
+    position: fixed; top: 64px; right: 0; z-index: 99;
+    background: var(--navy);
+    border-left: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    border-bottom-left-radius: 8px;
+    padding: 8px 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .currency-bar span { color: rgba(255,255,255,0.5); font-size: 0.78rem; }
+  .currency-btn {
+    background: transparent; border: 1px solid rgba(201,168,76,0.3);
+    color: rgba(255,255,255,0.6); font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem; padding: 4px 10px; border-radius: 3px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .currency-btn.active {
+    background: var(--gold); color: var(--navy);
+    border-color: var(--gold); font-weight: 600;
+  }
+  .currency-btn:hover:not(.active) { border-color: var(--gold); color: var(--gold); }
+  .currency-loading {
+    color: rgba(255,255,255,0.4); font-size: 0.75rem; font-style: italic;
+  }
+</style>
+
+<div class="currency-bar" id="currencyBar">
+  <span>Currency:</span>
+  <span class="currency-loading" id="currencyStatus">Detecting...</span>
+</div>
+
+<script>
+  // PKR base prices for all items
+  const basePrices = {
+    'service-cv': 1500,
+    'service-business': 5000,
+    'service-legal': 1500,
+    'service-academic': 1000,
+    'service-proposals': 1200,
+    'service-certificates': 500,
+    'service-content': 1000,
+    'plan-basic': 1500,
+    'plan-standard': 3000,
+    'plan-premium': 6000
+  };
+
+  const currencySymbols = { PKR: 'PKR', USD: '$', GBP: '£', EUR: '€', AED: 'AED', CAD: 'CA$', AUD: 'A$' };
+  const currencyNames = { PKR: 'PKR', USD: 'USD', GBP: 'GBP', EUR: 'EUR', AED: 'AED', CAD: 'CAD', AUD: 'AUD' };
+
+  let currentCurrency = 'PKR';
+  let rates = { PKR: 1 };
+
+  // All price elements tagged with data-price-key
+  const serviceCards = document.querySelectorAll('.service-price');
+  const serviceKeys = ['service-cv','service-business','service-legal','service-academic','service-proposals','service-certificates','service-content'];
+  serviceCards.forEach((el, i) => { el.setAttribute('data-price-key', serviceKeys[i]); });
+
+  const priceAmounts = document.querySelectorAll('.price-amount');
+  const planKeys = ['plan-basic','plan-standard','plan-premium'];
+  priceAmounts.forEach((el, i) => { el.setAttribute('data-price-key', planKeys[i]); });
+
+  function formatPrice(pkrAmount, currency, rateObj) {
+    const rate = rateObj[currency] || 1;
+    const converted = pkrAmount / rateObj['PKR'] * rate;
+    const sym = currencySymbols[currency] || currency;
+    if (currency === 'PKR') return `PKR ${Math.round(converted).toLocaleString()}`;
+    if (converted < 10) return `${sym}${converted.toFixed(2)}`;
+    return `${sym}${Math.round(converted).toLocaleString()}`;
+  }
+
+  function updatePrices(currency) {
+    currentCurrency = currency;
+    // Update service cards
+    serviceCards.forEach(el => {
+      const key = el.getAttribute('data-price-key');
+      const base = basePrices[key];
+      el.textContent = 'Starting from ' + formatPrice(base, currency, rates);
+    });
+    // Update pricing plan amounts
+    priceAmounts.forEach(el => {
+      const key = el.getAttribute('data-price-key');
+      const base = basePrices[key];
+      const rate = rates[currency] || 1;
+      const converted = base / rates['PKR'] * rate;
+      const sym = currencySymbols[currency] || currency;
+      if (currency === 'PKR') {
+        el.innerHTML = `<sup>PKR</sup> ${Math.round(converted).toLocaleString()}`;
+      } else if (converted < 10) {
+        el.innerHTML = `<sup>${sym}</sup>${converted.toFixed(2)}`;
+      } else {
+        el.innerHTML = `<sup>${sym}</sup>${Math.round(converted).toLocaleString()}`;
+      }
+    });
+    // Update currency labels under price amounts
+    document.querySelectorAll('.price-currency').forEach(el => {
+      el.textContent = 'per document · ' + currencyNames[currency];
+    });
+    // Update buttons
+    document.querySelectorAll('.currency-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-cur') === currency);
+    });
+  }
+
+  function buildCurrencyBar(detectedCurrency) {
+    const bar = document.getElementById('currencyBar');
+    const currencies = ['PKR', detectedCurrency !== 'PKR' ? detectedCurrency : null, 'USD', 'GBP', 'EUR']
+      .filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 4);
+
+    bar.innerHTML = '<span style="color:rgba(255,255,255,0.5);font-size:0.78rem">Currency:</span>';
+    currencies.forEach(cur => {
+      const btn = document.createElement('button');
+      btn.className = 'currency-btn' + (cur === detectedCurrency ? ' active' : '');
+      btn.setAttribute('data-cur', cur);
+      btn.textContent = cur;
+      btn.addEventListener('click', () => updatePrices(cur));
+      bar.appendChild(btn);
+    });
+  }
+
+  // Step 1: detect country via IP
+  async function detectCurrency() {
+    try {
+      const geoRes = await fetch('https://ipapi.co/json/');
+      const geo = await geoRes.json();
+      const countryToCurrency = {
+        PK: 'PKR', GB: 'GBP', US: 'USD', DE: 'EUR', FR: 'EUR',
+        IT: 'EUR', ES: 'EUR', NL: 'EUR', AE: 'AED', CA: 'CAD', AU: 'AUD'
+      };
+      return countryToCurrency[geo.country_code] || 'USD';
+    } catch {
+      return 'USD';
+    }
+  }
+
+  // Step 2: get exchange rates (free API, no key needed)
+  async function getExchangeRates() {
+    try {
+      const res = await fetch('https://api.exchangerate-api.com/v4/latest/PKR');
+      const data = await res.json();
+      return data.rates; // rates relative to PKR
+    } catch {
+      // fallback approximate rates
+      return { PKR: 1, USD: 0.0036, GBP: 0.0028, EUR: 0.0033, AED: 0.013, CAD: 0.0049, AUD: 0.0055 };
+    }
+  }
+
+  // Init
+  (async () => {
+    const [detectedCurrency, fetchedRates] = await Promise.all([detectCurrency(), getExchangeRates()]);
+    rates = fetchedRates;
+    buildCurrencyBar(detectedCurrency);
+    updatePrices(detectedCurrency);
+  })();
+
+  // Form submit
+  document.querySelector('.form-submit').addEventListener('click', function() {
+    const name = document.querySelectorAll('input')[0].value;
+    const phone = document.querySelectorAll('input')[1].value;
+    const docType = document.querySelector('select').value;
+    const details = document.querySelector('textarea').value;
+    if (!name || !phone) { alert('Please fill in your name and phone number.'); return; }
+    const msg = `Hello DocCraft Pro! My name is ${name}. I need help with: ${docType}. ${details ? 'Details: ' + details : ''} My contact: ${phone}`;
+    window.open(`https://wa.me/923492261522?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+</script>
+</body>
+</html>
